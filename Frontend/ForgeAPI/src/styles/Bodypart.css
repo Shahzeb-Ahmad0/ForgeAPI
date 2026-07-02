@@ -1,0 +1,143 @@
+/* Container */
+
+.CardsContainer{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(420px,1fr));
+    gap:30px;
+    padding:10px;
+}
+
+
+/* Card */
+
+.Card{
+    border:1px solid #2d3551;
+    border-radius:22px;
+    padding:25px;
+    transition:.3s;
+    height: 240px;
+}
+
+.Card:hover{
+    border-color:purple;
+    box-shadow:8px 8px 40px purple;
+}
+
+.Card:hover .Explore {
+    background: purple;
+    color: white;
+}
+
+
+
+/* Header */
+
+.CardHeader{
+    display:flex;
+    flex-direction:column;
+    gap:5px;
+}
+
+.CardTitle{
+    color:black;
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.CardTags{
+    display:flex;
+    gap:10px;
+}
+
+.Tag{
+    padding:5px 15px;
+    border-radius:999px;
+    background:#202a3f;
+    color:black;
+    font-size:.7rem;
+}
+
+.Tag:first-child{
+    background:transparent;
+    border:1px solid #2d3551;
+}
+
+
+/* Body */
+
+.CardBody{
+    margin:20px 0;
+}
+
+.CardBody p{
+    color:black;
+    font-size:1rem;
+}
+
+
+/* Footer */
+
+.CardFooter{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+}
+
+.Rating{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.Star{
+    color:blue;
+    font-size:1.5rem;
+}
+
+.RatingValue{
+    color:black;
+    font-size:1.2rem;
+    font-weight:700;
+}
+
+.Reviews{
+    color:#8d97aa;
+    font-size:1.2rem;
+}
+
+.Tag-auth {
+    color: white;
+}
+
+
+.Menuebar {
+    display: flex;
+    justify-content: center;
+    margin-top: 50px;
+    margin-bottom: 30px;
+}
+
+.Menuebtn {
+    margin-left: 3rem;
+    transform: scale(1.2);
+    color: black;
+    background-color: white;
+    border: solid 1px black ;
+    padding: 1rem;
+}
+.btnall {
+    background-color:purple ;
+    color: white;
+}
+
+.Menuebtn:hover {
+    background-color:purple ;
+    color: white;   
+}
+
+.Card2 {
+    display:grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 250px));
+    gap: 228px;
+    padding:10px;
+}
