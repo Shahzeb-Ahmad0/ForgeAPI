@@ -31,7 +31,7 @@ ForgeAPI is a modern full-stack API hub that helps developers discover, explore,
 - Express.js
 - MongoDB
 - Mongoose
-- JWT Authentication
+- Passport Authentication
 - bcrypt.js
 - Cookie Parser
 
