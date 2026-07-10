@@ -1,179 +1,124 @@
-# 🚀 ForgeAPI
+# ForgeAPI
 
-ForgeAPI is a modern full-stack API hub that helps developers discover, explore, and integrate public APIs with ease. It provides categorized APIs, authentication, API details, search functionality, and a clean developer-friendly interface.
+ForgeAPI is a full-stack platform that helps developers discover, browse, and explore public APIs. It provides a categorized API catalog, detailed per-API documentation pages, and secure session-based user authentication.
 
----
+## Features
 
-## 🌟 Features
+- Browse a catalog of public APIs with category, auth type, rating, and review count
+- View detailed documentation for each individual API
+- Secure signup/login/logout with session-based authentication (Passport.js)
+- Server-side request validation using Joi schemas
+- Centralized error handling with a custom error class for consistent API responses
 
-- 🔍 Search APIs by name
-- 📂 Browse APIs by category
-- 📄 Detailed API documentation page
-- 🔐 User Authentication (Login/Signup)
-- ❤️ Save favorite APIs (optional)
-- 📱 Fully Responsive UI
-- ⚡ Fast API loading
-- 🎨 Modern UI built with React & Tailwind CSS
+## Tech Stack
 
----
-
-## 🛠 Tech Stack
-
-### Frontend
-- React.js
-- Vite
+**Frontend**
+- React 19 (Vite)
 - Tailwind CSS
-- Axios
 - React Router DOM
+- Axios
+- Radix UI / shadcn components
 
-### Backend
-- Node.js
-- Express.js
-- MongoDB
-- Mongoose
-- Passport Authentication
-- bcrypt.js
-- Cookie Parser
+**Backend**
+- Node.js + Express 5
+- MongoDB with Mongoose
+- Passport.js (local strategy, session-based auth)
+- Joi (request validation)
 
-### Tools
-- Git
-- GitHub
-- Postman
-- VS Code
+## Project Structure
 
----
-
-## 📁 Project Structure
-
-```text
+```
 ForgeAPI/
-│
 ├── Backend/
 │   ├── models/
-│   ├── routes/
-│   ├── middleware/
+│   │   ├── api.js       # API catalog schema + seed data connector
+│   │   ├── user.js      # User schema (passport-local-mongoose)
+│   │   └── init.js      # Seed data for the API catalog
 │   ├── utils/
-│   ├── app.js
+│   │   ├── ExpressError.js
+│   │   └── joiSchema.js
+│   ├── app.js            # Express app, routes, middleware
 │   └── package.json
-│
-├── Frontend/
-│   └── ForgeAPI/
-│       ├── src/
-│       ├── public/
-│       ├── package.json
-│       └── vite.config.js
-│
-└── README.md
+└── Frontend/
+    └── ForgeAPI/
+        ├── src/
+        │   ├── pages/     # Route-level pages and page sections
+        │   ├── components/
+        │   ├── lib/
+        │   └── utils/
+        ├── vite.config.js
+        └── package.json
 ```
 
----
+## Getting Started
 
-## ⚙️ Installation
+### Prerequisites
+- Node.js (v18+ recommended)
+- MongoDB (local instance or MongoDB Atlas)
 
-### Clone Repository
-
-```bash
-git clone https://github.com/yourusername/ForgeAPI.git
-```
-
-```bash
-cd ForgeAPI
-```
-
----
-
-## Backend Setup
+### Backend Setup
 
 ```bash
 cd Backend
 npm install
 ```
 
-Create a `.env` file inside the Backend folder.
+Create a `.env` file in `Backend/`:
 
-```env
-PORT=5000
-MONGO_URI=your_mongodb_connection_string
-JWT_SECRET=your_secret_key
+```
+PORT=8000
+DATABASE_URL=<your MongoDB connection string>
+SESSION_SECRET=<a long random string>
 CLIENT_URL=http://localhost:5173
 ```
 
-Run backend
+Run the backend:
 
 ```bash
-npm start
+node app.js
 ```
 
-or
+> Note: the backend currently has no `start` script defined in `package.json` — run it directly with `node app.js`, or add `"start": "node app.js"` to the scripts section.
 
-```bash
-npm run dev
-```
-
----
-
-## Frontend Setup
+### Frontend Setup
 
 ```bash
 cd Frontend/ForgeAPI
 npm install
 ```
 
-Create `.env`
+Create a `.env` file in `Frontend/ForgeAPI/`:
 
-```env
-VITE_API_URL=http://localhost:5000
+```
+VITE_API_URL=http://localhost:8000
 ```
 
-Run frontend
+Run the frontend:
 
 ```bash
 npm run dev
 ```
 
----
+## API Overview
 
-## 📷 Screenshots
+| Method | Endpoint         | Description                          |
+|--------|------------------|----------------------------------------|
+| POST   | `/api/signup`    | Register a new user (Joi-validated)   |
+| POST   | `/api/login`     | Log in an existing user               |
+| POST   | `/api/logout`    | Log out the current user              |
+| GET    | `/api/auth`      | Check current authentication status   |
+| GET    | `/api/dashboard` | Get the logged-in user's basic info   |
+| GET    | `/api/home`      | Fetch the full list of catalog APIs   |
+| POST   | `/api/:id`       | Fetch a single API's details by ID (requires auth) |
 
-### Home Page
+## Roadmap
 
-(Add Screenshot)
+- API rating and review system
+- API collections / saved favorites
+- Live API testing playground
+- OAuth login
+- Admin dashboard
 
-### API Details
-
-(Add Screenshot)
-
-### Login Page
-
-(Add Screenshot)
-
----
-
-## 🔐 Authentication
-
-- User Signup
-- User Login
-- JWT Authentication
-- Protected Routes
-- Logout
-
----
-
-## Future Improvements
-
-- API Rating System
-- API Reviews
-- API Collections
-- Dark Mode
-- API Testing Console
-- OAuth Login
-- Admin Dashboard
-
-
-## 👨‍💻 Author
+## Author
 
 **Shahzeb Ahmad**
-
-## ⭐ Show Your Support
-
-If you found this project helpful, consider giving it a ⭐ on GitHub.
